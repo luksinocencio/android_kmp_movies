@@ -15,14 +15,19 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.devmeister.movies.domain.model.Movie
+import com.devmeister.movies.domain.model.movie1
 import movies.shared.generated.resources.Res
 import movies.shared.generated.resources.minecraft_movie
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun MoviePoster() {
+fun MoviePoster(
+    movie: Movie,
+    modifier: Modifier = Modifier
+) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .width(140.dp)
     ) {
         Card(
@@ -40,7 +45,7 @@ fun MoviePoster() {
         }
 
         Text(
-            text = "Minecraft",
+            text = movie.title,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.titleMedium
@@ -51,5 +56,5 @@ fun MoviePoster() {
 @Preview(showBackground = true)
 @Composable
 fun MoviePosterPreview() {
-    MoviePoster()
+    MoviePoster(movie = movie1)
 }
