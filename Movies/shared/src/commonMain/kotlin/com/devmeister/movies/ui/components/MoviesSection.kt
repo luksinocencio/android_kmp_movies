@@ -3,9 +3,8 @@ package com.devmeister.movies.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -23,7 +22,7 @@ fun MoviesSection(
 ) {
     Column(
         modifier = modifier
-            .width(140.dp)
+            .fillMaxWidth()
     ) {
         Text(
             text = title,
@@ -33,6 +32,7 @@ fun MoviesSection(
 
         LazyRow(
             modifier = Modifier
+                .fillMaxWidth()
                 .padding(top = 8.dp),
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)

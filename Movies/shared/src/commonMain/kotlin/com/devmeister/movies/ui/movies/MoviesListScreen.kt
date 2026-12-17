@@ -1,5 +1,6 @@
 package com.devmeister.movies.ui.movies
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
@@ -19,6 +20,7 @@ fun MovieListScreen() {
     Scaffold() { paddingValues ->
         LazyColumn(
             modifier = Modifier
+                .fillMaxSize()
                 .padding(paddingValues)
         ) {
             item {
