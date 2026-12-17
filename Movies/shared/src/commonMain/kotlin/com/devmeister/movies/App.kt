@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.devmeister.movies.navigation.AppRoutes
+import com.devmeister.movies.ui.movies.MovieListRoutes
 
 @Composable
 @Preview
@@ -16,7 +17,7 @@ fun App() {
 
         NavHost(navController = navController, startDestination = AppRoutes.MovieList) {
             composable<AppRoutes.MovieList> {
-
+                MovieListRoutes()
             }
 
             composable<AppRoutes.MovieDetails> {
