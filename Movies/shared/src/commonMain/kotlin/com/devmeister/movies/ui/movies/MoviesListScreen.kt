@@ -18,20 +18,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.devmeister.movies.data.repository.MovieRepository
+import com.devmeister.movies.data.repository.MoviesRepository
 import com.devmeister.movies.domain.model.MovieSection
 import com.devmeister.movies.domain.model.movie1
 import com.devmeister.movies.ui.components.MoviesSection
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun MovieListRoutes(
-    viewModel: MoviesListViewModel = viewModel {
-        MoviesListViewModel(
-            moviesRepository = MovieRepository()
-        )
-    }
+    viewModel: MoviesListViewModel = koinViewModel()
 ) {
-
     val moviesListState by viewModel.moviesListState.collectAsStateWithLifecycle()
 
     MoviesListScreen(

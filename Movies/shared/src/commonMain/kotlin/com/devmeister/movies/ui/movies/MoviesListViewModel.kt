@@ -2,7 +2,7 @@ package com.devmeister.movies.ui.movies
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.devmeister.movies.data.repository.MovieRepository
+import com.devmeister.movies.data.repository.MoviesRepository
 import com.devmeister.movies.domain.model.MovieSection
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class MoviesListViewModel(
-    private val moviesRepository: MovieRepository
+    private val moviesRepository: MoviesRepository
 ) : ViewModel() {
     private val _moviesListState = MutableStateFlow<MoviesListState>(MoviesListState.Loading)
     val moviesListState = _moviesListState.asStateFlow()

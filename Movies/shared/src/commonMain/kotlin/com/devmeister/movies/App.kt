@@ -6,22 +6,33 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.devmeister.movies.di.dataModule
+import com.devmeister.movies.di.networkModule
+import com.devmeister.movies.di.viewModelModule
 import com.devmeister.movies.navigation.AppRoutes
 import com.devmeister.movies.ui.movies.MovieListRoutes
+import org.koin.compose.KoinApplication
+import org.koin.core.KoinApplication
 
 @Composable
 @Preview
 fun App() {
-    MaterialTheme {
-        val navController = rememberNavController()
+    KoinApplication(
+        application = {
+            modules(networkModule, dataModule, viewModelModule)
+        }
+    ) {
+        MaterialTheme {
+            val navController = rememberNavController()
 
-        NavHost(navController = navController, startDestination = AppRoutes.MovieList) {
-            composable<AppRoutes.MovieList> {
-                MovieListRoutes()
-            }
+            NavHost(navController = navController, startDestination = AppRoutes.MovieList) {
+                composable<AppRoutes.MovieList> {
+                    MovieListRoutes()
+                }
 
-            composable<AppRoutes.MovieDetails> {
+                composable<AppRoutes.MovieDetails> {
 
+                }
             }
         }
     }
