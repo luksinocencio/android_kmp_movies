@@ -1,8 +1,7 @@
 package com.devmeister.movies.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,11 +14,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import com.devmeister.movies.domain.model.Movie
 import com.devmeister.movies.domain.model.movie1
-import movies.shared.generated.resources.Res
-import movies.shared.generated.resources.minecraft_movie
-import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun MoviePoster(
@@ -36,10 +33,10 @@ fun MoviePoster(
                 .height(210.dp),
             shape = RoundedCornerShape(12.dp)
         ) {
-            Image(
-                painter = painterResource(Res.drawable.minecraft_movie),
-                contentDescription = null,
-                modifier = Modifier.fillMaxWidth(),
+            AsyncImage(
+                model = movie.posterUrl,
+                contentDescription = movie.title,
+                modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop
             )
         }
