@@ -5,6 +5,8 @@ data class MovieSection(
     val movies: List<Movie>
 ) {
     enum class SectionType {
-
+        POPULAR,
+        TOP_RATED,
+        UPCOMING
     }
 }
