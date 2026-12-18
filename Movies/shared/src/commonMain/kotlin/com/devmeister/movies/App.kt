@@ -11,6 +11,7 @@ import com.devmeister.movies.di.networkModule
 import com.devmeister.movies.di.viewModelModule
 import com.devmeister.movies.navigation.AppRoutes
 import com.devmeister.movies.ui.movies.MovieListRoutes
+import com.devmeister.movies.ui.theme.MoviesAppTheme
 import org.koin.compose.KoinApplication
 import org.koin.core.KoinApplication
 
@@ -22,7 +23,7 @@ fun App() {
             modules(networkModule, dataModule, viewModelModule)
         }
     ) {
-        MaterialTheme {
+        MoviesAppTheme {
             val navController = rememberNavController()
 
             NavHost(navController = navController, startDestination = AppRoutes.MovieList) {
