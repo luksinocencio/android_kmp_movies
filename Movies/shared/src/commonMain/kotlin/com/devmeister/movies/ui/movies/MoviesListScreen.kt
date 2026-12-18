@@ -22,6 +22,11 @@ import com.devmeister.movies.data.repository.MoviesRepository
 import com.devmeister.movies.domain.model.MovieSection
 import com.devmeister.movies.domain.model.movie1
 import com.devmeister.movies.ui.components.MoviesSection
+import movies.shared.generated.resources.Res
+import movies.shared.generated.resources.movies_list_popular_movies
+import movies.shared.generated.resources.movies_list_top_rated_movies
+import movies.shared.generated.resources.movies_list_upcoming_movies
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -60,9 +65,9 @@ fun MoviesListScreen(
                     ) {
                         items(moviesListState.movieSections) { movieSection ->
                             val title = when (movieSection.sectionType) {
-                                MovieSection.SectionType.POPULAR -> "Popular Movies"
-                                MovieSection.SectionType.TOP_RATED -> "Top Rated Movies"
-                                MovieSection.SectionType.UPCOMING -> "Upcoming Movies"
+                                MovieSection.SectionType.POPULAR -> stringResource(Res.string.movies_list_popular_movies)
+                                MovieSection.SectionType.TOP_RATED -> stringResource(Res.string.movies_list_top_rated_movies)
+                                MovieSection.SectionType.UPCOMING -> stringResource(Res.string.movies_list_upcoming_movies)
                             }
 
                             MoviesSection(
