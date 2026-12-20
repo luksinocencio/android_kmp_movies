@@ -73,6 +73,8 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.koin.viewmodel)
             implementation(libs.koin.viewmodel.navigation)
+
+            implementation(libs.composeIcons.fontAwesome)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
