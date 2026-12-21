@@ -11,6 +11,7 @@ import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.plugins.logging.SIMPLE
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.http.HttpHeaders
@@ -50,9 +51,25 @@ class KtorClient {
         }
     }
 
-    suspend fun getMovies(category: String, language: String = "pt-BR"): MovieListResponse {
+    suspend fun getMovies(category: String): MovieListResponse {
         return client.get("$BASE_URL/3/movie/$category") {
-            parameter("language", language)
+            addLanguageParam()
         }.body()
+    }
+
+    suspend fun getMovieDetail(movieId: Int): MovieListResponse {
+        return client.get("$BASE_URL/3/movie/$movieId") {
+            addLanguageParam()
+        }.body()
+    }
+
+    suspend fun getCredits(movieId: Int): MovieListResponse {
+        return client.get("$BASE_URL/3/movie/$movieId/credits") {
+            addLanguageParam()
+        }.body()
+    }
+
+    private fun HttpRequestBuilder.addLanguageParam(language: String = "pt-BR") {
+        parameter("language", language)
     }
 }

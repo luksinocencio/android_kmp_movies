@@ -75,6 +75,8 @@ kotlin {
             implementation(libs.koin.viewmodel.navigation)
 
             implementation(libs.composeIcons.fontAwesome)
+
+            implementation(libs.kotlinx.datetime)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

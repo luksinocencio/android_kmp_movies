@@ -11,6 +11,7 @@ coilCompose = "3.7.0"
 composeMultiplatform = "1.13.0"
 kotlin = "2.5.0"
 kotlinx-serialization = "1.13.0"
+kotlinxDatetime = "0.9.0"
 material3 = "1.13.0"
 navigation-compose = "2.10.0"
 ktor = "3.6.3"
@@ -34,6 +35,7 @@ androidx-testRunner = { module = "androidx.test:runner", version.ref = "androidx
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "composeMultiplatform" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
