@@ -1,6 +1,8 @@
 package com.devmeister.movies.data.network
 
+import com.devmeister.movies.data.network.model.CreditsListResponse
 import com.devmeister.movies.data.network.model.MovieListResponse
+import com.devmeister.movies.data.network.model.MovieResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.auth.Auth
@@ -57,13 +59,13 @@ class KtorClient {
         }.body()
     }
 
-    suspend fun getMovieDetail(movieId: Int): MovieListResponse {
+    suspend fun getMovieDetail(movieId: Int): MovieResponse {
         return client.get("$BASE_URL/3/movie/$movieId") {
             addLanguageParam()
         }.body()
     }
 
-    suspend fun getCredits(movieId: Int): MovieListResponse {
+    suspend fun getCredits(movieId: Int): CreditsListResponse {
         return client.get("$BASE_URL/3/movie/$movieId/credits") {
             addLanguageParam()
         }.body()

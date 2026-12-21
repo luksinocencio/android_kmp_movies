@@ -1,20 +1,15 @@
 package com.devmeister.movies.domain.model
 
-import com.devmeister.movies.data.network.IMAGE_SMALL_BASE_URL
-import com.devmeister.movies.data.network.model.MovieResponse
-
 data class Movie(
     val id: Int,
     val title: String,
     val overview: String,
-    val posterUrl: String
-)
-
-fun MovieResponse.toModel() = Movie(
-    id = this.id,
-    title = this.title,
-    overview = this.overview,
-    posterUrl = "$IMAGE_SMALL_BASE_URL${this.posterPath}"
+    val posterUrl: String,
+    val genres: List<Genre>? = null,
+    val year: Int,
+    val duration: String?,
+    val rating: String,
+    val castMembers: List<CastMember>?
 )
 
 // fake object
@@ -22,5 +17,13 @@ val movie1 = Movie(
     id = 1,
     title = "A Minecraft Movie",
     overview = "Movie Overview",
-    posterUrl = "https://example.com.br"
+    posterUrl = "https://example.com.br",
+    genres = listOf(genre1, genre2),
+    year = 2022,
+    duration = "2h 36min",
+    rating = "8.5",
+    castMembers = listOf(
+        castMember1,
+        castMember2
+    )
 )
