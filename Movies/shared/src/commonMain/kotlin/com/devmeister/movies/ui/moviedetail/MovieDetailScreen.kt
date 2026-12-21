@@ -1,6 +1,5 @@
 package com.devmeister.movies.ui.moviedetail
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,9 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,6 +39,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 import com.devmeister.movies.domain.model.Movie
 import com.devmeister.movies.domain.model.movie1
 import com.devmeister.movies.ui.components.CastMemberItem
@@ -50,27 +55,35 @@ import compose.icons.fontawesomeicons.solid.Calendar
 import compose.icons.fontawesomeicons.solid.Clock
 import compose.icons.fontawesomeicons.solid.Play
 import compose.icons.fontawesomeicons.solid.Star
-import io.ktor.sse.SPACE
 import movies.shared.generated.resources.Res
-import movies.shared.generated.resources.minecraft_movie
-import org.jetbrains.compose.resources.painterResource
+import movies.shared.generated.resources.movie_detail_title
+import movies.shared.generated.resources.movie_detail_watch_trailer
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun MovieDetailRoute(
-    modifier: Modifier = Modifier,
-    onBackClick: () -> Unit
+    viewModel: MovieDetailViewModel = koinViewModel(),
+    onNavigationIconClick: () -> Unit
 ) {
-    MovieDetailScreen(movie = movie1, onBackClick = onBackClick)
+    val movieDetailState by viewModel.movieDetailState.collectAsStateWithLifecycle()
+    MovieDetailScreen(
+        onNavigationIconClick = onNavigationIconClick,
+        movieDetailState = movieDetailState
+    )
 }
 
 @Composable
-fun MovieDetailScreen(movie: Movie, onBackClick: () -> Unit) {
+fun MovieDetailScreen(
+    onNavigationIconClick: () -> Unit,
+    movieDetailState: MovieDetailViewModel.MovieDetailState
+) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
                     Text(
-                        text = movie.title,
+                        text = stringResource(Res.string.movie_detail_title),
                         style = TextStyle(
                             fontWeight = FontWeight.Normal,
                             fontFamily = urbanist,
@@ -85,7 +98,7 @@ fun MovieDetailScreen(movie: Movie, onBackClick: () -> Unit) {
                         shape = MaterialTheme.shapes.small
                     ) {
                         IconButton(
-                            onClick = onBackClick,
+                            onClick = onNavigationIconClick,
                             modifier = Modifier.size(32.dp)
                         ) {
                             Icon(
@@ -103,98 +116,144 @@ fun MovieDetailScreen(movie: Movie, onBackClick: () -> Unit) {
             )
         }
     ) { paddingValues ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues = paddingValues)
+                .padding(paddingValues)
         ) {
-            Surface(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-                    .weight(1f),
-                shape = MaterialTheme.shapes.large
-            ) {
-                Image(
-                    painter = painterResource(Res.drawable.minecraft_movie),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .clip(MaterialTheme.shapes.large),
-                    contentScale = ContentScale.Crop
-                )
-            }
+            when (movieDetailState) {
+                is MovieDetailViewModel.MovieDetailState.Loading -> {
+                    CircularProgressIndicator()
+                }
 
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .weight(2f)
-                    .padding(top = 20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = movie.title,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.titleLarge
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    MovieInfoItem(
-                        icon = FontAwesomeIcons.Solid.Star,
-                        text = "7.5"
-                    )
-
-                    Spacer(modifier = Modifier.width(16.dp))
-
-                    MovieInfoItem(
-                        icon = FontAwesomeIcons.Solid.Clock,
-                        text = "2h 36min"
-                    )
-
-                    Spacer(modifier = Modifier.width(16.dp))
-
-                    MovieInfoItem(
-                        icon = FontAwesomeIcons.Solid.Calendar,
-                        text = "2022"
+                is MovieDetailViewModel.MovieDetailState.Success -> {
+                    MovieDetailContent(
+                        movie = movieDetailState.movie
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    MovieGenreChip(genre = "Action")
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                ElevatedButton(
-                    onClick = {},
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                ) {
-                    Icon(
-                        imageVector = FontAwesomeIcons.Solid.Play,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(12.dp)
-                    )
-
+                is MovieDetailViewModel.MovieDetailState.Error -> {
                     Text(
-                        text = "Watch trailer",
-                        modifier = Modifier
-                            .padding(start = 16.dp),
-                        fontWeight = FontWeight.Medium,
+                        text = movieDetailState.message,
+                        color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun MovieDetailContent(
+    modifier: Modifier = Modifier,
+    movie: Movie
+) {
+    val scrollState = rememberScrollState()
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(scrollState)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)
+                .weight(1f),
+            shape = MaterialTheme.shapes.large
+        ) {
+            AsyncImage(
+                model = movie.posterUrl,
+                contentDescription = null,
+                modifier = Modifier
+                    .clip(MaterialTheme.shapes.large),
+                contentScale = ContentScale.Crop
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .weight(2f)
+                .padding(top = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = movie.title,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                MovieInfoItem(
+                    icon = FontAwesomeIcons.Solid.Star,
+                    text = movie.rating
+                )
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                movie.duration?.let { duration ->
+                    MovieInfoItem(
+                        icon = FontAwesomeIcons.Solid.Clock,
+                        text = duration
+                    )
+                }
+
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                MovieInfoItem(
+                    icon = FontAwesomeIcons.Solid.Calendar,
+                    text = "${movie.year}"
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                movie.genres?.forEachIndexed { index, genre ->
+                    MovieGenreChip(genre = genre.name)
+
+                    if (index < movie.genres.size - 1) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            ElevatedButton(
+                onClick = {},
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            ) {
+                Icon(
+                    imageVector = FontAwesomeIcons.Solid.Play,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(12.dp)
+                )
+
+                Text(
+                    text = stringResource(Res.string.movie_detail_watch_trailer),
+                    modifier = Modifier
+                        .padding(start = 16.dp),
+                    fontWeight = FontWeight.Medium,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            movie.castMembers?.let { castMembers ->
 
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -208,27 +267,27 @@ fun MovieDetailScreen(movie: Movie, onBackClick: () -> Unit) {
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        items(10) {
+                        items(castMembers) { castMember ->
                             CastMemberItem(
-                                profilePictureUrl = "",
-                                name = "Will Smith",
-                                character = "John Smith",
+                                profilePictureUrl = castMember.profileUrl,
+                                name = castMember.name,
+                                character = castMember.character,
                                 modifier = Modifier
                                     .width(itemWidth)
                             )
                         }
                     }
                 }
+            }
 
-                Box(
-                    modifier = Modifier
-                        .padding(16.dp)
-                ) {
-                    Text(
-                        text = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. ",
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
+            Box(
+                modifier = Modifier
+                    .padding(16.dp)
+            ) {
+                Text(
+                    text = movie.overview,
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
         }
     }
@@ -238,6 +297,8 @@ fun MovieDetailScreen(movie: Movie, onBackClick: () -> Unit) {
 @Composable
 fun MovieDetailScreenPreview() {
     MoviesAppTheme {
-        MovieDetailScreen(movie = movie1, onBackClick = {})
+        MovieDetailScreen(
+            movieDetailState = MovieDetailViewModel.MovieDetailState.Success(movie1),
+            onNavigationIconClick = {})
     }
 }

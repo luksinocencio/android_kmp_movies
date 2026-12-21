@@ -27,7 +27,7 @@ import org.jetbrains.compose.resources.painterResource
 @Composable
 fun CastMemberItem(
     modifier: Modifier = Modifier,
-    profilePictureUrl: String,
+    profilePictureUrl: String? = null,
     name: String,
     character: String
 ) {
@@ -39,8 +39,8 @@ fun CastMemberItem(
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                painter = painterResource(Res.drawable.minecraft_movie),
+            AsyncImage(
+                model = profilePictureUrl,
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxHeight()
@@ -51,19 +51,6 @@ fun CastMemberItem(
                         )
                     )
             )
-
-//            AsyncImage(
-//                model = profilePictureUrl,
-//                contentDescription = null,
-//                modifier = Modifier
-//                    .fillMaxHeight()
-//                    .clip(
-//                        MaterialTheme.shapes.medium.copy(
-//                            topEnd = ZeroCornerSize,
-//                            bottomEnd = ZeroCornerSize
-//                        )
-//                    )
-//            )
 
             Column(
                 modifier = Modifier

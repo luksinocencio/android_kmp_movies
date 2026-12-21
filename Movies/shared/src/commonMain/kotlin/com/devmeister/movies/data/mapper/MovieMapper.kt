@@ -1,18 +1,20 @@
 package com.devmeister.movies.data.mapper
 
-import com.devmeister.movies.data.network.IMAGE_SMALL_BASE_URL
+import com.devmeister.movies.data.network.IMAGE_BASE_URL
 import com.devmeister.movies.data.network.model.CastMemberResponse
 import com.devmeister.movies.data.network.model.MovieResponse
+import com.devmeister.movies.domain.model.ImageSize
 import com.devmeister.movies.domain.model.Movie
 import kotlin.math.roundToInt
 
 fun MovieResponse.toModel(
-    castMembersResponse: List<CastMemberResponse>? = null
+    castMembersResponse: List<CastMemberResponse>? = null,
+    imageSize: ImageSize = ImageSize.SMALL
 ) = Movie(
     id = this.id,
     title = this.title,
     overview = this.overview,
-    posterUrl = "$IMAGE_SMALL_BASE_URL/${this.posterPath}",
+    posterUrl = "$IMAGE_BASE_URL/${imageSize.size}/${this.posterPath}",
     genres = this.genres?.map { it.toModel() },
     year = this.getYearFromReleaseDate(),
     duration = this.getDurationInHoursAndMinutes(),

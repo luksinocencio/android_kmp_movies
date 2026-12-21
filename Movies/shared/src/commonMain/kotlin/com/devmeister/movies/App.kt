@@ -10,7 +10,6 @@ import com.devmeister.movies.di.networkModule
 import com.devmeister.movies.di.viewModelModule
 import com.devmeister.movies.navigation.AppRoutes
 import com.devmeister.movies.ui.moviedetail.MovieDetailRoute
-import com.devmeister.movies.ui.moviedetail.MovieDetailScreen
 import com.devmeister.movies.ui.movies.MovieListRoutes
 import com.devmeister.movies.ui.theme.MoviesAppTheme
 import org.koin.compose.KoinApplication
@@ -30,14 +29,14 @@ fun App() {
                 composable<AppRoutes.MovieList> {
                     MovieListRoutes(
                         navigateToMovieDetail = { movieId ->
-                            navController.navigate(AppRoutes.MovieDetails(movieId))
+                            navController.navigate(AppRoutes.MovieDetail(movieId))
                         }
                     )
                 }
 
-                composable<AppRoutes.MovieDetails> {
+                composable<AppRoutes.MovieDetail> {
                     MovieDetailRoute(
-                        onBackClick = {
+                        onNavigationIconClick = {
                             navController.popBackStack()
                         }
                     )

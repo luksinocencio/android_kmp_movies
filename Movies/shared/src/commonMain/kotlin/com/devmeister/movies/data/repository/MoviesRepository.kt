@@ -2,6 +2,7 @@ package com.devmeister.movies.data.repository
 
 import com.devmeister.movies.data.mapper.toModel
 import com.devmeister.movies.data.network.KtorClient
+import com.devmeister.movies.domain.model.ImageSize
 import com.devmeister.movies.domain.model.Movie
 import com.devmeister.movies.domain.model.MovieSection
 import kotlinx.coroutines.CoroutineDispatcher
@@ -56,7 +57,10 @@ class MoviesRepository(
                 val movieDetailResponse = movieDetailDeferred.await()
                 val creditsResponse = creditsDeferred.await()
 
-                movieDetailResponse.toModel(creditsResponse.cast)
+                movieDetailResponse.toModel(
+                    castMembersResponse = creditsResponse.cast,
+                    imageSize = ImageSize.X_LARGE
+                )
             }
         }
     }
