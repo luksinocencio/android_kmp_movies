@@ -62,7 +62,7 @@ import compose.icons.fontawesomeicons.solid.Calendar
 import compose.icons.fontawesomeicons.solid.Clock
 import compose.icons.fontawesomeicons.solid.Play
 import compose.icons.fontawesomeicons.solid.Star
-import io.github.khubaibkhan4.mediaplayer.VideoPlayer
+import com.devmeister.movies.ui.components.YouTubePlayer
 import movies.shared.generated.resources.Res
 import movies.shared.generated.resources.movie_detail_title
 import movies.shared.generated.resources.movie_detail_watch_trailer
@@ -142,11 +142,11 @@ fun MovieDetailScreen(
                         .fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
-                    VideoPlayer(
+                    YouTubePlayer(
+                        videoId = key,
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(16 / 9f),
-                        url = "https://www.youtube.com/watch?v=$key",
                         showControls = true,
                         autoPlay = true
                     )

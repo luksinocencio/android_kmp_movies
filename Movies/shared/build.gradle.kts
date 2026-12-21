@@ -47,6 +47,7 @@ kotlin {
             implementation(libs.compose.uiTooling)
             implementation(libs.ktor.client.okhttp)
             implementation(libs.kotlinx.coroutines.android)
+            implementation(libs.androidyoutubeplayer.core)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -77,8 +78,6 @@ kotlin {
             implementation(libs.composeIcons.fontAwesome)
 
             implementation(libs.kotlinx.datetime)
-
-            implementation(libs.mediaplayer.kmp)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
