@@ -56,12 +56,15 @@ import movies.shared.generated.resources.minecraft_movie
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun MovieDetailRoute(modifier: Modifier = Modifier) {
-    MovieDetailScreen(movie = movie1)
+fun MovieDetailRoute(
+    modifier: Modifier = Modifier,
+    onBackClick: () -> Unit
+) {
+    MovieDetailScreen(movie = movie1, onBackClick = onBackClick)
 }
 
 @Composable
-fun MovieDetailScreen(movie: Movie) {
+fun MovieDetailScreen(movie: Movie, onBackClick: () -> Unit) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -82,7 +85,7 @@ fun MovieDetailScreen(movie: Movie) {
                         shape = MaterialTheme.shapes.small
                     ) {
                         IconButton(
-                            onClick = {},
+                            onClick = onBackClick,
                             modifier = Modifier.size(32.dp)
                         ) {
                             Icon(
@@ -235,6 +238,6 @@ fun MovieDetailScreen(movie: Movie) {
 @Composable
 fun MovieDetailScreenPreview() {
     MoviesAppTheme {
-        MovieDetailScreen(movie = movie1)
+        MovieDetailScreen(movie = movie1, onBackClick = {})
     }
 }
