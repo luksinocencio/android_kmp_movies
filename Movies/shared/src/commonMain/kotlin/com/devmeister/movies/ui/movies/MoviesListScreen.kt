@@ -19,9 +19,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.devmeister.movies.data.repository.MoviesRepository
+import com.devmeister.movies.domain.model.Movie
 import com.devmeister.movies.domain.model.MovieSection
 import com.devmeister.movies.domain.model.movie1
 import com.devmeister.movies.ui.components.MoviesSection
+import com.devmeister.movies.ui.theme.MoviesAppTheme
 import movies.shared.generated.resources.Res
 import movies.shared.generated.resources.movies_list_popular_movies
 import movies.shared.generated.resources.movies_list_top_rated_movies
@@ -31,18 +33,21 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun MovieListRoutes(
-    viewModel: MoviesListViewModel = koinViewModel()
+    viewModel: MoviesListViewModel = koinViewModel(),
+    navigateToMovieDetail: (movieId: Int) -> Unit
 ) {
     val moviesListState by viewModel.moviesListState.collectAsStateWithLifecycle()
 
     MoviesListScreen(
-        moviesListState = moviesListState
+        moviesListState = moviesListState,
+        onMovieClick = navigateToMovieDetail
     )
 }
 
 @Composable
 fun MoviesListScreen(
     moviesListState: MoviesListViewModel.MoviesListState,
+    onMovieClick: (movieId: Int) -> Unit
 ) {
     Scaffold() { paddingValues ->
         Box(
@@ -72,7 +77,8 @@ fun MoviesListScreen(
 
                             MoviesSection(
                                 title = title,
-                                movies = movieSection.movies
+                                movies = movieSection.movies,
+                                onMoviePosterClick = onMovieClick
                             )
                         }
                     }
@@ -95,16 +101,19 @@ fun MoviesListScreen(
 @Preview(showBackground = true)
 @Composable
 fun MoviesListScreenPreview() {
-    MoviesListScreen(
-        moviesListState = MoviesListViewModel.MoviesListState.Success(
-            movieSections = listOf(
-                MovieSection(
-                    sectionType = MovieSection.SectionType.POPULAR,
-                    movies = listOf(
-                        movie1
+    MoviesAppTheme {
+        MoviesListScreen(
+            moviesListState = MoviesListViewModel.MoviesListState.Success(
+                movieSections = listOf(
+                    MovieSection(
+                        sectionType = MovieSection.SectionType.POPULAR,
+                        movies = listOf(
+                            movie1
+                        )
                     )
                 )
-            )
+            ),
+            onMovieClick = {}
         )
-    )
+    }
 }

@@ -1,5 +1,6 @@
 package com.devmeister.movies.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -17,15 +18,20 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.devmeister.movies.domain.model.Movie
 import com.devmeister.movies.domain.model.movie1
+import com.devmeister.movies.ui.theme.MoviesAppTheme
 
 @Composable
 fun MoviePoster(
     movie: Movie,
-    modifier: Modifier = Modifier
+    onMoviePosterClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
             .width(140.dp)
+            .clickable {
+                onMoviePosterClick()
+            }
     ) {
         Card(
             modifier = Modifier
@@ -53,5 +59,7 @@ fun MoviePoster(
 @Preview(showBackground = true)
 @Composable
 fun MoviePosterPreview() {
-    MoviePoster(movie = movie1)
+    MoviesAppTheme {
+        MoviePoster(movie = movie1, onMoviePosterClick = {})
+    }
 }

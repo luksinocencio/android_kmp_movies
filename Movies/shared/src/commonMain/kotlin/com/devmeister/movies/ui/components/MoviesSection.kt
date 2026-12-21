@@ -16,9 +16,10 @@ import com.devmeister.movies.domain.model.Movie
 
 @Composable
 fun MoviesSection(
+    modifier: Modifier = Modifier,
     title: String,
     movies: List<Movie>,
-    modifier: Modifier = Modifier
+    onMoviePosterClick: (movieId: Int) -> Unit
 ) {
     Column(
         modifier = modifier
@@ -39,7 +40,8 @@ fun MoviesSection(
         ) {
             items(movies) { movie ->
                 MoviePoster(
-                    movie = movie
+                    movie = movie,
+                    onMoviePosterClick = { onMoviePosterClick(movie.id) }
                 )
             }
         }
