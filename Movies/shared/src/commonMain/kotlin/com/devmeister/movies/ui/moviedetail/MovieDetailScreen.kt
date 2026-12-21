@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,15 +21,21 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,6 +62,7 @@ import compose.icons.fontawesomeicons.solid.Calendar
 import compose.icons.fontawesomeicons.solid.Clock
 import compose.icons.fontawesomeicons.solid.Play
 import compose.icons.fontawesomeicons.solid.Star
+import io.github.khubaibkhan4.mediaplayer.VideoPlayer
 import movies.shared.generated.resources.Res
 import movies.shared.generated.resources.movie_detail_title
 import movies.shared.generated.resources.movie_detail_watch_trailer
@@ -73,6 +81,7 @@ fun MovieDetailRoute(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MovieDetailScreen(
     onNavigationIconClick: () -> Unit,
@@ -116,6 +125,35 @@ fun MovieDetailScreen(
             )
         }
     ) { paddingValues ->
+        var youtubeVideoId by remember { mutableStateOf<String?>(null) }
+
+        youtubeVideoId?.let { key ->
+            ModalBottomSheet(
+                onDismissRequest = {
+                    youtubeVideoId = null
+                },
+                modifier = Modifier.padding(top = paddingValues.calculateTopPadding()),
+                sheetState = rememberModalBottomSheetState(
+                    skipPartiallyExpanded = true
+                )
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    VideoPlayer(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(16 / 9f),
+                        url = "https://www.youtube.com/watch?v=$key",
+                        showControls = true,
+                        autoPlay = true
+                    )
+                }
+            }
+        }
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -128,7 +166,10 @@ fun MovieDetailScreen(
 
                 is MovieDetailViewModel.MovieDetailState.Success -> {
                     MovieDetailContent(
-                        movie = movieDetailState.movie
+                        movie = movieDetailState.movie,
+                        onWatchTrailerClick = { key ->
+                            youtubeVideoId = key
+                        }
                     )
                 }
 
@@ -147,7 +188,8 @@ fun MovieDetailScreen(
 @Composable
 fun MovieDetailContent(
     modifier: Modifier = Modifier,
-    movie: Movie
+    movie: Movie,
+    onWatchTrailerClick: (key: String) -> Unit
 ) {
     val scrollState = rememberScrollState()
 
@@ -233,24 +275,28 @@ fun MovieDetailContent(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            ElevatedButton(
-                onClick = {},
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-            ) {
-                Icon(
-                    imageVector = FontAwesomeIcons.Solid.Play,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(12.dp)
-                )
+            movie.movieTrailerYoutubeKey?.let { key ->
+                ElevatedButton(
+                    onClick = {
+                        onWatchTrailerClick(key)
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                ) {
+                    Icon(
+                        imageVector = FontAwesomeIcons.Solid.Play,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(12.dp)
+                    )
 
-                Text(
-                    text = stringResource(Res.string.movie_detail_watch_trailer),
-                    modifier = Modifier
-                        .padding(start = 16.dp),
-                    fontWeight = FontWeight.Medium,
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                    Text(
+                        text = stringResource(Res.string.movie_detail_watch_trailer),
+                        modifier = Modifier
+                            .padding(start = 16.dp),
+                        fontWeight = FontWeight.Medium,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
             }
 
             movie.castMembers?.let { castMembers ->
@@ -298,7 +344,12 @@ fun MovieDetailContent(
 fun MovieDetailScreenPreview() {
     MoviesAppTheme {
         MovieDetailScreen(
-            movieDetailState = MovieDetailViewModel.MovieDetailState.Success(movie1),
-            onNavigationIconClick = {})
+            movieDetailState = MovieDetailViewModel.MovieDetailState.Success(
+                movie1.copy(
+                    movieTrailerYoutubeKey = null
+                )
+            ),
+            onNavigationIconClick = {}
+        )
     }
 }

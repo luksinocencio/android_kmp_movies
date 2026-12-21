@@ -9,7 +9,8 @@ data class Movie(
     val year: Int,
     val duration: String?,
     val rating: String,
-    val castMembers: List<CastMember>?
+    val castMembers: List<CastMember>?,
+    val movieTrailerYoutubeKey: String?
 )
 
 // fake object
@@ -25,5 +26,6 @@ val movie1 = Movie(
     castMembers = listOf(
         castMember1,
         castMember2
-    )
+    ),
+    movieTrailerYoutubeKey = "link_do_video"
 )
